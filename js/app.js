@@ -7,6 +7,62 @@ if (versionEl) versionEl.textContent = 'v' + (self.JM_VERSION || '?');
 
 setupOfflineAndUpdates();
 
+// ---------- Moving between the home screen and the tools ----------
+// Each tool lives at an address like #/fretboard, so the phone's Back
+// gesture returns to the home screen.
+
+const SCREENS = {
+  fretboard: () => import('./screens/fretboard.js'),
+};
+
+setupScreens();
+
+function setupScreens() {
+  const home = document.getElementById('home');
+  const screen = document.getElementById('screen');
+  const body = document.getElementById('screen-body');
+  const titleEl = document.getElementById('screen-title');
+  const tools = document.getElementById('screen-tools');
+  let cleanup = null;
+  let cameFromHome = false;
+
+  document.querySelectorAll('[data-go]').forEach((tile) => {
+    tile.addEventListener('click', () => {
+      cameFromHome = true;
+      location.hash = '#/' + tile.dataset.go;
+    });
+  });
+
+  document.getElementById('back').addEventListener('click', () => {
+    if (cameFromHome) history.back();
+    else location.replace('#');
+  });
+
+  async function show() {
+    const id = location.hash.replace(/^#\/?/, '');
+    if (cleanup) { cleanup(); cleanup = null; }
+    body.innerHTML = '';
+    tools.innerHTML = '';
+    if (!SCREENS[id]) {
+      cameFromHome = false;
+      screen.hidden = true;
+      home.hidden = false;
+      return;
+    }
+    const mod = await SCREENS[id]();
+    if (location.hash.replace(/^#\/?/, '') !== id) return; // moved on meanwhile
+    home.hidden = true;
+    screen.hidden = false;
+    titleEl.textContent = mod.title;
+    body.className = 'screen-body screen-' + id;
+    cleanup = mod.mount(body, tools) || null;
+    window.scrollTo(0, 0);
+  }
+
+  window.addEventListener('hashchange', show);
+  show();
+}
+
 function setupOfflineAndUpdates() {
   if (!('serviceWorker' in navigator)) return;
 

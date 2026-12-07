@@ -18,3 +18,8 @@ Ideas parked for after version 1. Nothing here gets built until you ask.
 - Slap.
 - Song ear-training.
 - Custom looks.
+
+## Small ideas noticed while building
+- Fretboard quiz: a "Show me" button that reveals the spots you haven't found.
+- Fretboard explore: after a tap, faintly show every other place that same note appears.
+- Run the automated tests on GitHub for every pull request, so a green tick shows they pass.
