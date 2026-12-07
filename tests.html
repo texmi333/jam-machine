@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Jam Machine: tests</title>
+  <meta name="theme-color" content="#111418">
+  <link rel="stylesheet" href="css/app.css">
+  <style>
+    body { padding: 20px; font-size: 1.1rem; line-height: 1.4; }
+    h1 { font-size: 1.8rem; margin: 0 0 8px; }
+    #summary { font-size: 1.4rem; font-weight: 650; margin: 0 0 16px; }
+    ol { padding-left: 1.6em; margin: 0; }
+    li { margin: 6px 0; }
+    .ok::marker { color: var(--safe); }
+    .fail { color: #e07a6f; }
+    .why { display: block; font-size: 0.95rem; color: var(--text-dim); }
+  </style>
+</head>
+<body>
+  <h1>Music logic tests</h1>
+  <p id="summary">Running…</p>
+  <ol id="list"></ol>
+  <script type="module">
+    import { tests } from './tests/music.tests.js';
+    const list = document.getElementById('list');
+    let passed = 0;
+    for (const t of tests) {
+      const li = document.createElement('li');
+      try {
+        t.fn();
+        passed++;
+        li.className = 'ok';
+        li.textContent = '✓ ' + t.name;
+      } catch (e) {
+        li.className = 'fail';
+        li.textContent = '✗ ' + t.name;
+        const why = document.createElement('span');
+        why.className = 'why';
+        why.textContent = e.message;
+        li.append(why);
+      }
+      list.append(li);
+    }
+    document.getElementById('summary').textContent =
+      passed === tests.length ? `All ${passed} tests passed ✓` : `${tests.length - passed} of ${tests.length} FAILED`;
+  </script>
+</body>
+</html>

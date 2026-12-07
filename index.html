@@ -19,9 +19,9 @@
     </header>
 
     <nav class="tiles" aria-label="Screens">
-      <button class="tile" disabled>
+      <button class="tile" data-go="fretboard">
         <span class="tile-name">Fretboard</span>
-        <span class="tile-note">Coming soon</span>
+        <span class="tile-note">Find any note</span>
       </button>
       <button class="tile" disabled>
         <span class="tile-name">Sound check</span>
@@ -45,6 +45,15 @@
       <span id="version"></span>
     </footer>
   </main>
+
+  <section id="screen" class="screen" hidden>
+    <header class="screen-head">
+      <button type="button" class="back" id="back">‹ Home</button>
+      <h1 id="screen-title"></h1>
+      <div id="screen-tools" class="screen-controls"></div>
+    </header>
+    <div id="screen-body" class="screen-body"></div>
+  </section>
 
   <button id="update-note" class="update-note" hidden>
     Update ready, tap to reload
