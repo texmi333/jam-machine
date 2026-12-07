@@ -1,0 +1,126 @@
+/* Jam Machine styles. Calm, dark, big type, big touch targets. */
+
+:root {
+  --bg: #111418;
+  --surface: #1b2027;
+  --surface-dim: #161a20;
+  --text: #ece9e2;
+  --text-dim: #8b929c;
+  --line: #2c333d;
+  /* Music colours, used from milestone 2 on: */
+  --root: #f2a33a;   /* the root note (always also labelled "R") */
+  --safe: #4fb3bf;   /* the "safe notes" */
+  --radius: 16px;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  height: 100%;
+  background: var(--bg);
+  color: var(--text);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  padding: env(safe-area-inset-top) env(safe-area-inset-right)
+           env(safe-area-inset-bottom) env(safe-area-inset-left);
+}
+
+button { font: inherit; color: inherit; }
+
+/* ---------- Home ---------- */
+
+.home {
+  min-height: 100%;
+  display: flex;
+  flex-direction: column;
+  padding: 20px 24px 16px;
+  gap: 20px;
+}
+
+.home-head h1 {
+  margin: 0;
+  font-size: clamp(2rem, 6vmin, 3rem);
+  font-weight: 700;
+  letter-spacing: 0.01em;
+}
+
+.tiles {
+  flex: 1;
+  display: grid;
+  gap: 14px;
+  grid-template-columns: repeat(2, 1fr);
+  grid-auto-rows: minmax(110px, 1fr);
+}
+
+/* Landscape: phone on a shelf. Three across. */
+@media (orientation: landscape) {
+  .tiles { grid-template-columns: repeat(3, 1fr); }
+}
+
+.tile {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 6px;
+  padding: 18px 22px;
+  border: 2px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+  text-align: left;
+  cursor: pointer;
+}
+
+.tile:active:not(:disabled) { background: #232a33; }
+
+.tile-name {
+  font-size: clamp(1.75rem, 7vmin, 2.6rem);
+  font-weight: 650;
+  line-height: 1.1;
+}
+
+.tile-note {
+  font-size: clamp(1.1rem, 4vmin, 1.4rem);
+  color: var(--text-dim);
+}
+
+.tile:disabled {
+  cursor: default;
+  background: var(--surface-dim);
+  border-color: #20252c;
+  border-style: dashed;
+}
+.tile:disabled .tile-name { color: #868d97; }
+.tile:disabled .tile-note { color: #636a73; }
+
+.home-foot {
+  font-size: 0.95rem;
+  color: var(--text-dim);
+  text-align: right;
+}
+
+/* ---------- Update note ---------- */
+
+.update-note {
+  position: fixed;
+  left: 50%;
+  bottom: calc(16px + env(safe-area-inset-bottom));
+  transform: translateX(-50%);
+  min-height: 64px;
+  padding: 16px 28px;
+  border: 2px solid var(--safe);
+  border-radius: 999px;
+  background: #12262a;
+  color: var(--text);
+  font-size: 1.3rem;
+  font-weight: 600;
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.5);
+  cursor: pointer;
+  white-space: nowrap;
+}
+.update-note[hidden] { display: none; }
