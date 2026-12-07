@@ -2,8 +2,14 @@
 
 Live app: https://texmi333.github.io/jam-machine/
 
+**Source of truth:** BRIEF.md (the full original brief) plus this file.
+Future sessions: read both before doing anything.
+
 ## Done
-- **Milestone 1: App shell** (waiting for your merge and phone checks)
+- **Milestone 1: App shell** (merged; installed on the Pixel)
+  - Phone checks passed: installs with its icon, opens full-screen,
+    opens offline, readable from the shelf.
+  - Last check: the "Update ready" note, tested with the v1.0.1 pull request.
   - Home screen with five tiles, all greyed out until their milestone is built.
   - Installs to the home screen with its own icon, and opens offline.
   - Shows "Update ready, tap to reload" when a new version is live.
@@ -11,10 +17,13 @@ Live app: https://texmi333.github.io/jam-machine/
 ## Next
 - Milestone 2: shared music logic (with automated tests) and the Fretboard screen.
 
+## Plan changes agreed since the brief
+- After Milestone 3, the **Sound check** tile goes away. Its style demos
+  move inside **Backing tracks** (Milestone 4).
+
 ## What you need to do
-1. Merge the Milestone 1 pull request on GitHub.
-2. Install the app on your Pixel and run the Milestone 1 phone checks.
-3. Still open: does your amp have an aux-in? Until we know, every screen
+1. Merge the v1.0.1 pull request and check that "Update ready" appears.
+2. Still open: does your amp have an aux-in? Until we know, every screen
    works silently with visual cues.
 
 ## Notes for future sessions
